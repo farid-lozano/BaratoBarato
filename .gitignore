@@ -1,0 +1,40 @@
+target/
+logs/
+.idea/
+.vscode/
+*.class
+
+# Archivos compilados
+target/
+*.class
+*.war
+
+# Configuracion de editores
+.vscode/
+.idea/
+.settings/
+.project
+.classpath
+*.iml
+
+# Registros temporales
+logs/
+*.log
+*.tmp
+
+# Credenciales locales
+.env
+.env.*
+!.env.example
+db.local.properties
+*.pem
+*.key
+
+# Respaldos privados
+Respaldos_BaratoBarato/
+backups/
+backup*.sql
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db

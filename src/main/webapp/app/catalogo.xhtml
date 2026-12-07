@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:h="jakarta.faces.html" xmlns:f="jakarta.faces.core"
+    xmlns:ui="jakarta.faces.facelets" xmlns:b="http://bootsfaces.net/ui" lang="es">
+
+<h:head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Catálogo | BARATO BARATO</title>
+
+    <link rel="stylesheet" href="#{request.contextPath}/css/estilos.css" />
+
+    <style>
+        /* Tipografia original del sistema */
+        html {
+            font-size: 16px !important;
+        }
+
+        body {
+            font-size: 15px !important;
+            font-family: "Segoe UI", Arial, sans-serif !important;
+            color: #e8e9ed !important;
+        }
+
+        /* Titulos */
+        .contenedor h2 {
+            color: #f1f1f3 !important;
+            font-size: 28px !important;
+            font-weight: 700 !important;
+            margin-bottom: 15px;
+        }
+
+        .contenedor h3 {
+            color: #e8e9ed !important;
+            font-size: 20px !important;
+            font-weight: 600 !important;
+        }
+
+        .ayuda {
+            color: #b8bac2 !important;
+            font-size: 14px !important;
+        }
+
+        /* Panel principal */
+        .contenedor .panel {
+            background: linear-gradient(135deg, #2b2e34, #24262c) !important;
+
+            border: 1px solid #41434a !important;
+            border-radius: 16px !important;
+            padding: 22px !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .15);
+        }
+
+        /* Indicadores */
+        .tarjeta .num {
+            font-size: 30px !important;
+            font-weight: 700 !important;
+            color: #f1e5d3 !important;
+        }
+
+        .tarjeta span {
+            font-size: 16px;
+        }
+
+        /* Buscador */
+        .catalogo-filtros .catalogo-buscador {
+            background: #1c1e22 !important;
+            color: #f0f0f0 !important;
+            border: 1px solid #45464a !important;
+            border-radius: 8px !important;
+            font-size: 15px !important;
+            min-height: 42px;
+        }
+
+        .catalogo-filtros .chk {
+            color: #e8e9ed !important;
+            font-size: 14px !important;
+        }
+
+        /* Botones */
+        .catalogo-filtros .btn {
+            width: auto;
+            min-height: 42px;
+            border-radius: 8px !important;
+            font-size: 14px !important;
+            background: #34373e !important;
+            color: #e8e9ed !important;
+            border: 1px solid #50525a !important;
+        }
+
+        .catalogo-filtros .btn-primario {
+            background: linear-gradient(135deg, #d1b48d, #a58b69) !important;
+
+            color: #201c18 !important;
+            border: 1px solid #c5a477 !important;
+            font-weight: 600;
+        }
+
+        .catalogo-filtros .btn:hover {
+            filter: brightness(1.12);
+        }
+
+        /* Tabla */
+        .catalogo-tabla table {
+            width: 100%;
+            font-size: 14px !important;
+            color: #e8e9ed !important;
+        }
+
+        .catalogo-tabla th {
+            background: #35383e !important;
+            color: #dfc9aa !important;
+            font-size: 14px !important;
+            padding: 14px !important;
+        }
+
+        .catalogo-tabla td {
+            font-size: 14px !important;
+            padding: 14px !important;
+            border-bottom: 1px solid #3c3e45;
+        }
+
+        .catalogo-tabla tr:hover td {
+            background: rgba(255, 255, 255, .035);
+        }
+
+        /* Etiquetas de estado */
+        .catalogo-tabla .etiqueta {
+            font-size: 12px !important;
+            padding: 5px 10px !important;
+            border-radius: 20px;
+        }
+
+        /* Usuario y menu */
+        .barra-superior .usuario {
+            color: #e8dfd2 !important;
+            font-size: 14px !important;
+        }
+
+        .topbar nav a {
+            font-size: 15px !important;
+        }
+
+        .pie {
+            color: #aeb0b8 !important;
+            font-size: 13px !important;
+        }
+    </style>
+
+</h:head>
+
+<h:body>
+
+    <header class="topbar">
+
+        <div class="marca">
+            BARATO BARATO
+            <span>GESTIÓN COMERCIAL</span>
+        </div>
+
+        <nav>
+
+            <ui:fragment rendered="#{sessionScope.usuario.rol ne 'VENDEDOR'}">
+
+                <a href="#{request.contextPath}/app/dashboard">
+                    Inicio
+                </a>
+
+                <a href="#{request.contextPath}/app/productos">
+                    Productos
+                </a>
+
+                <a href="#{request.contextPath}/app/categorias">
+                    Categorías
+                </a>
+
+                <a href="#{request.contextPath}/app/movimientos">
+                    Movimientos
+                </a>
+
+                <a href="#{request.contextPath}/app/proveedores">
+                    Proveedores
+                </a>
+
+                <a href="#{request.contextPath}/app/reportes">
+                    Reportes
+                </a>
+
+            </ui:fragment>
+
+            <a class="activo" href="#{request.contextPath}/app/catalogo.xhtml">
+                Catálogo
+            </a>
+
+            <ui:fragment rendered="#{sessionScope.usuario.rol ne 'ALMACEN'}">
+
+                <a href="#{request.contextPath}/app/ventas">
+                    Ventas
+                </a>
+
+            </ui:fragment>
+
+            <ui:fragment rendered="#{sessionScope.usuario.admin}">
+
+                <a href="#{request.contextPath}/app/usuarios">
+                    Usuarios
+                </a>
+
+                <a href="#{request.contextPath}/app/auditoria">
+                    Auditoría
+                </a>
+
+            </ui:fragment>
+
+            <ui:fragment rendered="#{sessionScope.usuario.rol ne 'VENDEDOR'}">
+
+                <a href="#{request.contextPath}/app/compras">
+                    Compras
+                </a>
+
+            </ui:fragment>
+
+            <ui:fragment rendered="#{sessionScope.usuario.rol ne 'ALMACEN'}">
+
+                <a href="#{request.contextPath}/app/caja">
+                    Caja
+                </a>
+
+            </ui:fragment>
+
+        </nav>
+
+    </header>
+
+    <div class="barra-superior">
+
+        <div class="usuario">
+
+            <h:outputText value="#{sessionScope.usuario.nombreCompleto}" />
+
+            (
+            <h:outputText value="#{sessionScope.usuario.rol}" />)
+
+            <a class="btn-salir" href="#{request.contextPath}/app/logout">
+                Salir
+            </a>
+
+        </div>
+
+    </div>
+
+    <main class="contenedor">
+
+        <h2>Catálogo de productos</h2>
+
+        <p class="ayuda">
+            Consulta de productos, precios y disponibilidad de inventario.
+        </p>
+
+        <h:form id="formCatalogo">
+
+            <input type="hidden" name="csrf" value="#{sessionScope.csrf}" />
+
+            <h:panelGroup id="indicadores" layout="block">
+
+                <div class="tarjetas">
+
+                    <div class="tarjeta">
+
+                        <span class="num">
+                            #{catalogoBean.totalProductos}
+                        </span>
+
+                        <span>Productos encontrados</span>
+
+                    </div>
+
+                    <div class="tarjeta">
+
+                        <span class="num">
+                            #{catalogoBean.totalUnidades}
+                        </span>
+
+                        <span>Unidades disponibles</span>
+
+                    </div>
+
+                    <div class="tarjeta tarjeta-alerta">
+
+                        <span class="num">
+                            #{catalogoBean.totalBajoStock}
+                        </span>
+
+                        <span>Productos con stock bajo</span>
+
+                    </div>
+
+                    <ui:fragment rendered="#{sessionScope.usuario.admin}">
+
+                        <div class="tarjeta">
+
+                            <span class="num">
+
+                                S/
+
+                                <h:outputText value="#{catalogoBean.valorInventario}">
+
+                                    <f:convertNumber minFractionDigits="2" maxFractionDigits="2" />
+
+                                </h:outputText>
+
+                            </span>
+
+                            <span>Valor del inventario filtrado</span>
+
+                        </div>
+
+                    </ui:fragment>
+
+                </div>
+
+            </h:panelGroup>
+
+            <section class="panel">
+
+                <h3>Consulta de productos</h3>
+
+                <div class="filtros catalogo-filtros">
+
+                    <h:inputText id="texto" value="#{catalogoBean.texto}" styleClass="catalogo-buscador">
+
+                        <f:passThroughAttribute name="placeholder" value="Buscar por código o nombre..." />
+
+                    </h:inputText>
+
+                    <div class="chk">
+
+                        <h:selectBooleanCheckbox id="bajoStock" value="#{catalogoBean.soloBajoStock}" />
+
+                        <h:outputLabel for="bajoStock" value="Solo stock bajo" />
+
+                    </div>
+
+                    <!-- Componente BootsFaces -->
+
+                    <b:commandButton value="Buscar" action="#{catalogoBean.buscar}" ajax="false"
+                        styleClass="btn btn-primario" />
+
+                    <!-- Componente BootsFaces -->
+
+                    <b:commandButton value="Limpiar" action="#{catalogoBean.limpiar}" ajax="false" styleClass="btn" />
+
+                </div>
+
+                <h:panelGroup id="resultados" layout="block">
+
+                    <div class="catalogo-tabla">
+
+                        <h:dataTable value="#{catalogoBean.productos}" var="p"
+                            rendered="#{not empty catalogoBean.productos}">
+
+                            <h:column>
+
+                                <f:facet name="header">
+                                    Código
+                                </f:facet>
+
+                                <h:outputText value="#{p.codigo}" />
+
+                            </h:column>
+
+                            <h:column>
+
+                                <f:facet name="header">
+                                    Producto
+                                </f:facet>
+
+                                <h:outputText value="#{p.nombre}" />
+
+                            </h:column>
+
+                            <h:column>
+
+                                <f:facet name="header">
+                                    Precio de venta
+                                </f:facet>
+
+                                S/
+
+                                <h:outputText value="#{p.precioVenta}">
+
+                                    <f:convertNumber minFractionDigits="2" maxFractionDigits="2" />
+
+                                </h:outputText>
+
+                            </h:column>
+
+                            <h:column rendered="#{sessionScope.usuario.admin}">
+
+                                <f:facet name="header">
+                                    Costo de compra
+                                </f:facet>
+
+                                S/
+
+                                <h:outputText value="#{p.precioCompra}">
+
+                                    <f:convertNumber minFractionDigits="2" maxFractionDigits="2" />
+
+                                </h:outputText>
+
+                            </h:column>
+
+                            <h:column>
+
+                                <f:facet name="header">
+                                    Stock
+                                </f:facet>
+
+                                <h:outputText value="#{p.stock}" />
+
+                            </h:column>
+
+                            <h:column>
+
+                                <f:facet name="header">
+                                    Stock mínimo
+                                </f:facet>
+
+                                <h:outputText value="#{p.stockMinimo}" />
+
+                            </h:column>
+
+                            <h:column>
+
+                                <f:facet name="header">
+                                    Estado
+                                </f:facet>
+
+                                <h:outputText value="#{p.bajoStock ? 'Stock bajo' : 'Disponible'}"
+                                    styleClass="etiqueta #{p.bajoStock ? 'et-bajo' : 'et-ok'}" />
+
+                            </h:column>
+
+                        </h:dataTable>
+
+                    </div>
+
+                    <h:panelGroup rendered="#{empty catalogoBean.productos}" layout="block" styleClass="vacio">
+
+                        No se encontraron productos.
+
+                    </h:panelGroup>
+
+                </h:panelGroup>
+
+            </section>
+
+        </h:form>
+
+    </main>
+
+    <footer class="pie">
+        Minimarket "BARATO BARATO"
+    </footer>
+
+</h:body>
+
+</html>

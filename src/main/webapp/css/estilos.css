@@ -1,0 +1,921 @@
+:root {
+    --rojo: #d4002a;
+    --oscuro: #1b1b1f;
+    --gris: #f3f4f6;
+    --borde: #e1e3e8;
+    --ok: #16a34a;
+    --warn: #d97706;
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--gris);
+    color: #222
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    background: var(--oscuro);
+    color: #fff;
+    padding: 10px 24px;
+    flex-wrap: wrap
+}
+
+.marca {
+    font-weight: 700;
+    font-size: 1.1rem
+}
+
+.marca span {
+    color: #ff7a8e;
+    font-weight: 400;
+    margin-left: 6px
+}
+
+.topbar nav {
+    display: flex;
+    gap: 6px;
+    flex: 1
+}
+
+.topbar nav a {
+    color: #ddd;
+    text-decoration: none;
+    padding: 8px 14px;
+    border-radius: 6px
+}
+
+.topbar nav a:hover {
+    background: var(--rojo);
+    color: #fff
+}
+
+.usuario {
+    font-size: .9rem;
+    display: flex;
+    gap: 12px;
+    align-items: center
+}
+
+.btn-salir {
+    color: #fff;
+    background: var(--rojo);
+    padding: 6px 12px;
+    border-radius: 6px;
+    text-decoration: none
+}
+
+.contenedor {
+    max-width: 1150px;
+    margin: 24px auto;
+    padding: 0 20px;
+    min-height: 70vh
+}
+
+h2 {
+    margin: 0 0 16px
+}
+
+h3 {
+    margin-top: 0
+}
+
+.barra {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px
+}
+
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 20px
+}
+
+.tarjeta {
+    background: #fff;
+    border-radius: 10px;
+    padding: 18px;
+    border-left: 5px solid var(--rojo);
+    box-shadow: 0 1px 3px #0001;
+    display: flex;
+    flex-direction: column
+}
+
+.tarjeta .num {
+    font-size: 1.8rem;
+    font-weight: 700
+}
+
+.tarjeta-alerta {
+    border-left-color: var(--warn)
+}
+
+.dos-col {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 18px;
+    align-items: start
+}
+
+.panel {
+    background: #fff;
+    border-radius: 10px;
+    padding: 18px;
+    box-shadow: 0 1px 3px #0001
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden
+}
+
+th {
+    background: var(--oscuro);
+    color: #fff;
+    text-align: left;
+    padding: 10px;
+    font-size: .85rem
+}
+
+td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--borde);
+    font-size: .92rem
+}
+
+.panel table {
+    box-shadow: none
+}
+
+.rojo {
+    color: var(--rojo);
+    font-weight: 700
+}
+
+.vacio {
+    text-align: center;
+    color: #777;
+    padding: 16px
+}
+
+.etiqueta {
+    padding: 3px 9px;
+    border-radius: 12px;
+    font-size: .78rem;
+    font-weight: 600
+}
+
+.et-ok {
+    background: #dcfce7;
+    color: #166534
+}
+
+.et-bajo {
+    background: #fee2e2;
+    color: #991b1b
+}
+
+.et-sal {
+    background: #fef3c7;
+    color: #92400e
+}
+
+.btn {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid var(--borde);
+    background: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    text-decoration: none;
+    color: #222;
+    font-size: .9rem
+}
+
+.btn-primario {
+    background: var(--rojo);
+    color: #fff;
+    border-color: var(--rojo)
+}
+
+.ancho {
+    width: 100%;
+    margin-top: 14px
+}
+
+.filtros {
+    display: flex;
+    gap: 10px;
+    margin: 14px 0;
+    flex-wrap: wrap;
+    align-items: center
+}
+
+.filtros input[type=text] {
+    flex: 1;
+    min-width: 200px
+}
+
+.chk {
+    display: flex;
+    align-items: center;
+    gap: 6px
+}
+
+input,
+select {
+    width: 100%;
+    padding: 9px;
+    border: 1px solid #c9ccd3;
+    border-radius: 6px;
+    font-size: .95rem;
+    background: #fff
+}
+
+input[type=checkbox] {
+    width: auto
+}
+
+label {
+    display: block;
+    margin: 12px 0 4px;
+    font-weight: 600;
+    font-size: .88rem
+}
+
+.formulario {
+    background: #fff;
+    padding: 6px 20px 20px;
+    border-radius: 10px;
+    max-width: 760px
+}
+
+.panel .formulario {
+    padding: 0;
+    max-width: none
+}
+
+.fila {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px
+}
+
+.botones {
+    margin-top: 18px;
+    display: flex;
+    gap: 10px
+}
+
+.ayuda {
+    font-size: .82rem;
+    color: #666
+}
+
+.acciones {
+    display: flex;
+    gap: 10px;
+    align-items: center
+}
+
+.acciones a {
+    color: #0b5ed7;
+    text-decoration: none
+}
+
+.acciones form {
+    display: inline
+}
+
+.link-peligro {
+    background: none;
+    border: 0;
+    color: var(--rojo);
+    cursor: pointer;
+    padding: 0;
+    font-size: .92rem
+}
+
+.alerta {
+    padding: 11px 14px;
+    border-radius: 8px;
+    margin-bottom: 14px
+}
+
+.alerta ul {
+    margin: 0;
+    padding-left: 18px
+}
+
+.alerta-ok {
+    background: #dcfce7;
+    color: #166534
+}
+
+.alerta-error {
+    background: #fee2e2;
+    color: #991b1b
+}
+
+.pie {
+    text-align: center;
+    color: #777;
+    font-size: .8rem;
+    padding: 18px
+}
+
+.fondo-login {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #1b1b1f, #d4002a)
+}
+
+.login-card {
+    background: #fff;
+    padding: 32px;
+    border-radius: 14px;
+    width: 360px;
+    box-shadow: 0 10px 30px #0006
+}
+
+.login-card h1 {
+    margin: 0;
+    text-align: center
+}
+
+.sub {
+    text-align: center;
+    color: #666;
+    margin-top: 4px
+}
+
+@media(max-width:700px) {
+    .fila {
+        grid-template-columns: 1fr
+    }
+
+    .dos-col {
+        grid-template-columns: 1fr
+    }
+}
+
+/* Ajustes de presentación para el cierre del proyecto */
+.topbar {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.topbar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.panel {
+    overflow-x: auto;
+    border-radius: 12px;
+}
+
+input:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
+@media(max-width:700px) {
+    .topbar nav {
+        width: 100%;
+    }
+
+    .dos-col {
+        display: block;
+    }
+
+    .panel {
+        margin-bottom: 16px;
+    }
+}
+
+:root {
+    --rojo: #79394b;
+    --oscuro: #302b35;
+    --borde: #ded9e1
+}
+
+body {
+    background: radial-gradient(ellipse at 10% 5%, #f4e5e9, transparent 55%), linear-gradient(125deg, #e9edf3, #f7f5f7);
+    min-height: 100vh;
+    color: #302b35
+}
+
+.topbar {
+    background: linear-gradient(145deg, #ffffffed, #f4edf3dd);
+    color: #302b35;
+    border-bottom: 1px solid white;
+    box-shadow: 0 8px 30px #39263b12;
+    backdrop-filter: blur(20px);
+    position: sticky;
+    top: 0;
+    z-index: 10
+}
+
+.marca span {
+    color: #79394b
+}
+
+.topbar nav a {
+    color: #403644
+}
+
+.panel,
+.tarjeta,
+.formulario,
+.login-card {
+    background: linear-gradient(145deg, #ffffffed, #ffffffa0);
+    border: 1px solid #fff;
+    border-radius: 18px;
+    box-shadow: 0 12px 36px #39263b12, inset 0 1px 0 white;
+    backdrop-filter: blur(16px)
+}
+
+.tarjeta {
+    border-left: 3px solid var(--rojo)
+}
+
+th {
+    background: #e9e3eb;
+    color: #403644
+}
+
+table {
+    background: #ffffffb8
+}
+
+td {
+    overflow-wrap: anywhere
+}
+
+tr:hover td {
+    background: #f5edf3
+}
+
+.btn-primario,
+.btn-salir {
+    background: linear-gradient(145deg, #a36376, #713344);
+    box-shadow: inset 0 1px 0 #ffffff55, 0 4px 10px #71334422
+}
+
+.fondo-login {
+    background: radial-gradient(ellipse at 20% 20%, #f1dce5, transparent 65%), linear-gradient(135deg, #dce2ed, #a9a2b3)
+}
+
+.login-card {
+    max-width: 95vw
+}
+
+.contenedor {
+    max-width: 1400px
+}
+
+.filtros select,
+.filtros input {
+    width: auto;
+    max-width: 100%
+}
+
+.producto-venta[hidden] {
+    display: none
+}
+
+.panel {
+    margin-bottom: 18px
+}
+
+/* Premium graphite glass */
+:root {
+    --rojo: #d1b48d;
+    --oscuro: #17191d;
+    --borde: #41454c;
+    --gris: #181a1e;
+    color-scheme: dark
+}
+
+body {
+    background: radial-gradient(ellipse at 0 0, #39332c, transparent 45%), linear-gradient(130deg, #16181c, #23262c);
+    color: #e9eaed;
+    font-family: Segoe UI, Arial, sans-serif
+}
+
+.topbar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    width: 232px;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    flex-wrap: nowrap;
+    padding: 22px 15px;
+    background: linear-gradient(145deg, #36322e, #1c1e22 45%);
+    border: 1px solid #ffffff18;
+    box-shadow: 8px 0 30px #0004;
+    overflow: auto
+}
+
+.marca {
+    padding: 14px 8px;
+    letter-spacing: 1px
+}
+
+.marca span {
+    display: block;
+    margin: 5px 0;
+    color: #c0a078;
+    font-size: 12px
+}
+
+.topbar nav {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 7px;
+    flex: 1
+}
+
+.topbar nav a {
+    color: #d8d9dc;
+    background: linear-gradient(145deg, #34373d, #25272c);
+    border: 1px solid #ffffff12;
+    box-shadow: inset 0 1px #ffffff0c;
+    padding: 12px;
+    border-radius: 9px
+}
+
+.topbar nav a:hover,
+.topbar nav a.activo {
+    background: linear-gradient(145deg, #55483a, #36312d);
+    color: #f1d8b6;
+    border-color: #a88c64
+}
+
+.usuario {
+    flex-direction: column;
+    align-items: stretch;
+    overflow-wrap: anywhere
+}
+
+.contenedor {
+    margin: 0 0 0 232px;
+    padding: 32px;
+    max-width: none;
+    min-height: 90vh
+}
+
+.pie {
+    margin-left: 232px;
+    color: #a5a8ae
+}
+
+.panel,
+.tarjeta,
+.formulario,
+.login-card {
+    background: linear-gradient(145deg, #30333be8, #24262ce8);
+    border: 1px solid #ffffff16;
+    box-shadow: inset 0 1px #ffffff12, 0 12px 25px #0003;
+    border-radius: 15px;
+    color: #e9eaed
+}
+
+.tarjeta {
+    border-left: 1px solid #ffffff16;
+    min-height: 120px;
+    justify-content: center
+}
+
+.tarjeta .num {
+    color: #f2e4d2;
+    font-size: 1.8rem
+}
+
+.tarjeta span:last-child {
+    color: #b5b8bf
+}
+
+.tarjeta-alerta {
+    border-color: #b68d58
+}
+
+.tarjetas {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr))
+}
+
+table {
+    background: #25282e;
+    color: #e9eaed
+}
+
+th {
+    background: #383b42;
+    color: #d9c6ad
+}
+
+tr:hover td {
+    background: #35383f
+}
+
+input,
+select,
+textarea {
+    background: #1b1d22;
+    color: #eee;
+    border: 1px solid #454951
+}
+
+input:focus,
+select:focus,
+button:focus-visible,
+a:focus-visible {
+    outline-color: #d1b48d
+}
+
+.btn {
+    background: linear-gradient(#41444b, #303238);
+    color: #eee;
+    border-color: #555963
+}
+
+.btn-primario,
+.btn-salir {
+    background: linear-gradient(145deg, #d1b48d, #a88b65);
+    color: #201c18;
+    border-color: #c0a078;
+    font-weight: 600
+}
+
+.acciones a,
+a {
+    color: #e0c5a0
+}
+
+.rojo,
+.link-peligro {
+    color: #f2a3a3
+}
+
+.ayuda,
+.sub,
+.vacio {
+    color: #b5b8bf
+}
+
+.fondo-login {
+    background: radial-gradient(ellipse at 20% 10%, #514336, transparent 55%), #17191d
+}
+
+.login-card {
+    width: 420px
+}
+
+.dos-col {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr))
+}
+
+.grafico {
+    display: flex;
+    align-items: end;
+    gap: 12px;
+    height: 210px;
+    padding: 12px 0
+}
+
+.grafico .columna {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: end;
+    height: 100%;
+    gap: 6px;
+    font-size: 11px;
+    color: #c4c6cb
+}
+
+.grafico .barra-venta {
+    width: 65%;
+    min-height: 2px;
+    background: linear-gradient(90deg, #90734e, #e0c39b, #b0936c);
+    border-radius: 6px 6px 2px 2px;
+    box-shadow: inset 0 1px #fff5
+}
+
+.panel {
+    overflow: auto
+}
+
+.panel .formulario {
+    background: transparent;
+    border: 0;
+    box-shadow: none
+}
+
+.etiqueta {
+    white-space: nowrap
+}
+
+@media(max-width:850px) {
+    .topbar {
+        position: static;
+        width: auto;
+        display: block
+    }
+
+    .topbar nav {
+        flex-direction: row;
+        flex-wrap: wrap
+    }
+
+    .usuario {
+        flex-direction: row;
+        margin-top: 12px
+    }
+
+    .contenedor {
+        margin: 0;
+        padding: 18px
+    }
+
+    .pie {
+        margin: 0
+    }
+
+    .dos-col {
+        display: block
+    }
+}
+
+@media print {
+    body {
+        background: white;
+        color: black
+    }
+
+    .topbar,
+    .pie,
+    .btn {
+        display: none
+    }
+
+    .contenedor {
+        margin: 0;
+        padding: 0
+    }
+
+    .panel,
+    table,
+    th,
+    td {
+        background: white;
+        color: black;
+        box-shadow: none
+    }
+}
+
+/* Cabecera comercial */
+.marca {
+    color: #f1e3d0
+}
+
+.barra-superior {
+    margin-left: 232px;
+    padding: 12px 32px;
+    display: flex;
+    justify-content: flex-end;
+    position: sticky;
+    top: 0;
+    z-index: 9;
+    background: #202228ed;
+    border-bottom: 1px solid #ffffff18;
+    backdrop-filter: blur(16px)
+}
+
+.barra-superior .usuario {
+    color: #f0dfc7;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+.topbar nav {
+    flex: 0
+}
+
+.topbar nav a {
+    padding: 9px 12px
+}
+
+.contenedor {
+    min-height: calc(100vh - 120px)
+}
+
+@media(max-width:850px) {
+    .barra-superior {
+        margin: 0;
+        padding: 10px 18px
+    }
+
+    .barra-superior .usuario {
+        margin: 0
+    }
+}
+
+@media print {
+    .barra-superior {
+        display: none !important
+    }
+}
+
+/* Catálogo de productos */
+
+.catalogo-filtros {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.catalogo-filtros .catalogo-buscador {
+    flex: 1;
+    min-width: 220px;
+    min-height: 42px;
+}
+
+.catalogo-filtros .chk {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.catalogo-filtros .chk label {
+    margin: 0;
+    color: #d8d9dc;
+}
+
+.catalogo-filtros .chk input {
+    accent-color: #d1b48d;
+}
+
+.catalogo-filtros .btn {
+    width: auto;
+    min-height: 42px;
+    padding: 10px 20px;
+}
+
+.catalogo-tabla {
+    width: 100%;
+    overflow-x: auto;
+    border-radius: 10px;
+}
+
+.catalogo-tabla table {
+    width: 100%;
+    min-width: 650px;
+}
+
+.catalogo-tabla th,
+.catalogo-tabla td {
+    padding: 14px 12px;
+}
+
+@media (max-width: 700px) {
+
+    .catalogo-filtros .catalogo-buscador {
+        width: 100%;
+        min-width: 0;
+        flex-basis: 100%;
+    }
+
+    .catalogo-filtros .btn {
+        flex: 1;
+    }
+
+}

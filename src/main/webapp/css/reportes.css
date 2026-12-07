@@ -1,0 +1,293 @@
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    background: #eef0f3;
+    color: #222;
+    font: 14px Arial, sans-serif
+}
+
+.tools {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    padding: 16px 5%;
+    background: #20242b;
+    color: white
+}
+
+.tools a {
+    color: white
+}
+
+.tools form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-wrap: wrap
+}
+
+button,
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px
+}
+
+button {
+    background: #a51c30;
+    color: white;
+    cursor: pointer;
+    border: 0
+}
+
+.paper {
+    width: min(210mm, 96%);
+    min-height: 270mm;
+    margin: 24px auto;
+    background: white;
+    padding: 15mm;
+    box-shadow: 0 5px 25px #0002
+}
+
+.paper header {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    align-items: center;
+    border-bottom: 3px solid #a51c30;
+    padding-bottom: 15px
+}
+
+.brand {
+    font-size: 24px;
+    font-weight: bold
+}
+
+.brand strong {
+    color: #a51c30
+}
+
+.stamp {
+    border: 1px solid #333;
+    padding: 12px;
+    text-align: center;
+    font-weight: bold
+}
+
+.stamp small {
+    font-weight: normal
+}
+
+h1 {
+    font-size: 23px;
+    margin: 24px 0 12px
+}
+
+.meta,
+.summary {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 12px 0
+}
+
+.meta {
+    border-bottom: 1px solid #ccc;
+    margin-bottom: 16px
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+    overflow-wrap: anywhere
+}
+
+th,
+td {
+    padding: 9px 6px;
+    border-bottom: 1px solid #ddd;
+    text-align: left
+}
+
+th {
+    background: #eee
+}
+
+.summary {
+    border-top: 2px solid #333;
+    margin-top: 12px
+}
+
+.signature {
+    margin: 55px auto 25px;
+    width: 210px;
+    text-align: center;
+    border-top: 1px solid #555;
+    padding-top: 8px
+}
+
+.paper footer {
+    font-size: 11px;
+    text-align: center;
+    color: #555;
+    border-top: 1px solid #ddd;
+    padding-top: 12px
+}
+
+@media(max-width:600px) {
+    .paper {
+        padding: 12px;
+        min-height: 0
+    }
+
+    .paper header {
+        flex-wrap: wrap
+    }
+
+    th,
+    td {
+        padding: 5px 3px;
+        font-size: 10px
+    }
+}
+
+@page {
+    size: A4;
+    margin: 12mm
+}
+
+@media print {
+    body {
+        background: white;
+        color: black
+    }
+
+    .tools {
+        display: none !important
+    }
+
+    .paper {
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        padding: 0;
+        box-shadow: none
+    }
+
+    thead {
+        display: table-header-group
+    }
+
+    tr,
+    .summary,
+    .signature {
+        break-inside: avoid
+    }
+
+    th {
+        background: #eee;
+        print-color-adjust: exact
+    }
+
+    .paper header {
+        border-color: #333
+    }
+
+    .paper footer {
+        color: black
+    }
+}
+
+body:has(.contenedor .paper) {
+    background: linear-gradient(130deg, #16181c, #23262c);
+    color: #e9eaed;
+    font-family: Segoe UI, Arial, sans-serif
+}
+
+.contenedor .tools {
+    background: #292c32;
+    border: 1px solid #454951;
+    border-radius: 12px;
+    padding: 14px
+}
+
+.tools button {
+    background: #c0a078;
+    color: #201c18
+}
+
+.tools input,
+.tools select {
+    width: auto;
+    background: #1b1d22;
+    color: #eee;
+    color-scheme: dark
+}
+
+.paper {
+    color: #222;
+    color-scheme: light
+}
+
+.paper table,
+.paper td {
+    background: white;
+    color: #222
+}
+
+.paper th {
+    background: #eee;
+    color: #222
+}
+
+.paper tr:hover td {
+    background: white
+}
+
+.paper .paper header {
+    position: static
+}
+
+.topbar {
+    border-bottom: 1px solid #ffffff18
+}
+
+.pie {
+    border: 0
+}
+
+.contenedor .paper {
+    max-width: 100%
+}
+
+@media print {
+
+    .topbar,
+    .barra-superior,
+    .pie,
+    .tools {
+        display: none !important
+    }
+
+    .contenedor {
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important
+    }
+
+    .paper {
+        color: #000 !important;
+        background: #fff !important
+    }
+
+    body:has(.paper) {
+        background: white !important
+    }
+}
